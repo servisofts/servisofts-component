@@ -164,7 +164,7 @@ const Counesies = [
   { es:"Filistin Arazisi, İşgal altında", en: 'Palestinian Territory, Occupied',flag: '🇵🇸',code: 'PS', dialCode: '+970', mask: '9999 999 999' },
   { es:"Panama", en: 'Panama',flag: '🇵🇦',code: 'PA', dialCode: '+507', mask: '9999-9999' },
   { es:"Papua Yeni Gine", en: 'Papua New Guinea',flag: '🇵🇬',code: 'PG', dialCode: '+675', mask: '9999 9999' },
-  { es:"Paraguay", en: 'Paraguay',flag: '🇵🇾',code: 'PY', dialCode: '+595', mask: '9999 999999' },
+  { es:"Paraguay", en: 'Paraguay',flag: '🇵🇾',code: 'PY', dialCode: '+595', mask: '999 999 999' },
   { es:"Peru", en: 'Peru',flag: '🇵🇪',code: 'PE', dialCode: '+51', mask: '999 999 999' },
   { es:"Filipinler", en: 'Philippines',flag: '🇵🇭',code: 'PH', dialCode: '+63', mask: '9999 999 9999' },
   { es:"Polonya", en: 'Poland',flag: '🇵🇱',code: 'PL', dialCode: '+48', mask: '999 999 999' },
