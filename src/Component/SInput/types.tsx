@@ -37,6 +37,7 @@ export type TypeType =
     | "link"
     | "hour"
     | "color"
+    | "custom"
 
 type returnType = {
     props?: TextInputProps,
@@ -296,6 +297,10 @@ const fecha = (type: TypeType, Parent: SInput) => {
                 key: "fechaPicker",
                 content: <SIFechaAlert
                     props={{
+                        // @ts-ignore
+                        minYear: Parent?.props?.minYear,
+                        // @ts-ignore
+                        maxYear: Parent?.props?.maxYear,
                         defaultValue: value,
                     }}
                     onClose={() => {

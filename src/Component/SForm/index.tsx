@@ -10,10 +10,12 @@ import Upload from './Upload';
 import SText from '../SText';
 import STheme from '../STheme';
 import SHr from '../SHr';
+import { CustomStyles } from '../SInput/styles';
 
 
+type CustomInputProps = TypeInputProps & { type: "custom", customInputClass: any, }
 interface InputsTp {
-    [index: string]: TypeInputProps;
+    [index: string]: TypeInputProps | CustomInputProps
 }
 export type SFromProps = {
     style?: ViewStyle,
@@ -65,7 +67,7 @@ export default class SForm extends Component<SFromProps> {
     setValues(obj) {
         Object.keys(obj).map((key) => {
             var input: SInput = this._ref[key];
-            if(!input) return;
+            if (!input) return;
             input.setValue(obj[key]);
         })
     }
@@ -73,7 +75,7 @@ export default class SForm extends Component<SFromProps> {
         var obj = {};
         Object.keys(this._ref).map((key) => {
             var input: SInput = this._ref[key];
-            if(!input) return;
+            if (!input) return;
             obj[key] = input.getValue();
         })
         return obj;
@@ -180,7 +182,7 @@ export default class SForm extends Component<SFromProps> {
         const invalidKeys = [];
         Object.keys(this._ref).map((key) => {
             var input: SInput = this._ref[key];
-            if(!input) return;
+            if (!input) return;
             if (!input.verify()) {
                 invalidKeys.push(key);
                 isValid = false;
@@ -286,6 +288,21 @@ export default class SForm extends Component<SFromProps> {
             {this.props.onSubmitName}
         </SButtom>
     }
+
+    getLabel(item) {
+        if (!item.label) return null;
+        console.log("item.labelStyle", item);
+        // @ts-ignore
+        const customStyleName = (item.customStyle ?? (this.props?.inputProps?.customStyle ?? "default"))
+        var customStyle = CustomStyles(customStyleName);
+        return <SText
+            {...customStyle?.labelProps}
+            style={{
+                position: "absolute", ...customStyle["LabelStyle"], ...(item.labelStyle ?? {}),
+            }}>{item.label}</SText>
+    }
+
+
     getInputs() {
         if (!this.props.inputs) {
             return <View />
@@ -295,6 +312,29 @@ export default class SForm extends Component<SFromProps> {
         return Object.keys(this.props.inputs).map((key) => {
             var inputProps = this.props.inputs[key];
             var focus = false;
+            if (inputProps.type == "custom") {
+                // @ts-ignore
+                const CustomInput = inputProps.customInputClass;
+                const customStyleName = (inputProps.customStyle ?? (this.props?.inputProps?.customStyle ?? "default"))
+                // @ts-ignore
+                var customStyle = CustomStyles(customStyleName ?? "default");
+
+                return <SView  {...inputProps} style={[customStyle["View"], inputProps.style]} row >
+                    <CustomInput
+                        key={"imput_" + key}
+                        name={key}
+                        placeholder={inputProps.label}
+                        {...this.props.inputProps}
+                        {...inputProps}
+                        defaultValue={inputProps.defaultValue}
+                        ref={(ref) => {
+                            this._ref[key] = ref
+                        }}
+
+                    />
+                    {inputProps.label && this.getLabel(inputProps)}
+                </SView>
+            }
             if (
                 inputProps.type != "file"
                 && inputProps.type != "image"
